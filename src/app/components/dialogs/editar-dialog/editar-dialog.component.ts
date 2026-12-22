@@ -251,7 +251,7 @@ export class EditarDialogComponent {
     this.request.get(environment.PLANES_CRUD, `tipo-plan`).subscribe({
       next: (data: DataRequest) => {
         if (data) {
-          this.tiposPlanes = data.Data;
+          this.tiposPlanes = (data.Data || []).filter((tipo: TipoPlan) => tipo.codigo_abreviacion != 'IPI_SP');
         }
       },
       error: (error) => {
